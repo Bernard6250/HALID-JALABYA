@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>JALABIA – Vêtement Islamique Premium</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #faf9f6;
+      color: #2c2c2c;
+      overflow-x: hidden;
+    }
+
+    /* ===== VARIABLES ===== */
+    :root {
+      --gold: #c8a96e;
+      --gold-light: #e8d5a3;
+      --dark: #1a1a1a;
+      --green: #1a7a3c;
+      --green-hover: #15632f;
+      --cream: #faf9f6;
+      --text-light: #6b6b6b;
+    }
+
+    /* ===== NAVBAR ===== */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: rgba(26,26,26,0.97);
+      backdrop-filter: blur(10px);
+      padding: 16px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(200,169,110,0.3);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: var(--gold);
+      letter-spacing: 2px;
+      text-decoration: none;
+    }
+    .nav-logo span { color: #fff; }
+    .nav-links {
+      display: flex;
+      gap: 30px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: #ccc;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+    }
+    .hamburger span {
+      width: 25px; height: 2px;
+      background: var(--gold);
+      border-radius: 2px;
+      transition: 0.3s;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 40%, #1a3a2a 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 100px 20px 60px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%; left: -50%;
+      width: 200%; height: 200%;
+      background: radial-gradient(ellipse at center, rgba(200,169,110,0.08) 0%, transparent 60%);
+      animation: pulse 6s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    /* Ornement arabe */
+    .arabic-ornament {
+      font-size: 3rem;
+      color: var(--gold);
+      opacity: 0.6;
+      margin-bottom: 10px;
+      display: block;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(200,169,110,0.15);
+      border: 1px solid rgba(200,169,110,0.4);
+      color: var(--gold);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 8px 20px;
+      border-radius: 30px;
+      margin-bottom: 24px;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 8vw, 7rem);
+      font-weight: 900;
+      color: #fff;
+      line-height: 1;
+      margin-bottom: 10px;
+      letter-spacing: -1px;
+    }
+    .hero h1 span { color: var(--gold); }
+    .hero-subtitle {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1rem, 2.5vw, 1.5rem);
+      color: rgba(255,255,255,0.6);
+      font-style: italic;
+      margin-bottom: 30px;
+      letter-spacing: 1px;
+    }
+    .hero-desc {
+      max-width: 560px;
+      margin: 0 auto 40px;
+      color: rgba(255,255,255,0.7);
+      font-size: 0.95rem;
+      line-height: 1.8;
+    }
+    .hero-cta {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn-order {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--green);
+      color: #fff;
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 16px 36px;
+      border-radius: 50px;
+      transition: all 0.3s;
+      box-shadow: 0 8px 30px rgba(26,122,60,0.4);
+      letter-spacing: 0.5px;
+    }
+    .btn-order:hover {
+      background: var(--green-hover);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 40px rgba(26,122,60,0.5);
+    }
+    .btn-order svg { width: 22px; height: 22px; fill: #fff; }
+    .btn-scroll {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.3);
+      color: rgba(255,255,255,0.8);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 16px 30px;
+      border-radius: 50px;
+      transition: all 0.3s;
+    }
+    .btn-scroll:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* Scroll indicator */
+    .scroll-indicator {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      animation: bounce 2s ease-in-out infinite;
+    }
+    .scroll-indicator span {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, transparent, var(--gold));
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(8px); }
+    }
+
+    /* ===== SECTION TITLE ===== */
+    .section-title {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+    .section-title .tag {
+      display: inline-block;
+      color: var(--gold);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .section-title h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      color: var(--dark);
+      line-height: 1.2;
+    }
+    .section-title h2 span { color: var(--gold); }
+    .section-title p {
+      max-width: 500px;
+      margin: 16px auto 0;
+      color: var(--text-light);
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+    .divider {
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(to right, var(--gold), var(--gold-light));
+      margin: 16px auto 0;
+      border-radius: 2px;
+    }
+
+    /* ===== FEATURES ===== */
+    .features {
+      padding: 100px 40px;
+      background: #fff;
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 30px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .feature-card {
+      background: var(--cream);
+      border: 1px solid rgba(200,169,110,0.15);
+      border-radius: 20px;
+      padding: 36px 28px;
+      text-align: center;
+      transition: all 0.35s;
+      position: relative;
+      overflow: hidden;
+    }
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(to right, var(--gold), var(--gold-light));
+      transform: scaleX(0);
+      transition: transform 0.3s;
+    }
+    .feature-card:hover::before { transform: scaleX(1); }
+    .feature-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.08);
+      border-color: rgba(200,169,110,0.35);
+    }
+    .feature-icon {
+      font-size: 2.8rem;
+      margin-bottom: 18px;
+      display: block;
+    }
+    .feature-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 10px;
+    }
+    .feature-card p {
+      font-size: 0.88rem;
+      color: var(--text-light);
+      line-height: 1.7;
+    }
+
+    /* ===== PRODUIT / GALLERY ===== */
+    .product {
+      padding: 100px 40px;
+      background: var(--cream);
+    }
+    .product-layout {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .product-visual {
+      position: relative;
+    }
+    .product-main-img {
+      width: 100%;
+      border-radius: 24px;
+      overflow: hidden;
+      background: linear-gradient(145deg, #1a1a1a, #2d2d2d);
+      aspect-ratio: 3/4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.15);
+    }
+
+    /* SVG Thobe illustration */
+    .thobe-svg-wrap {
+      width: 70%;
+      max-width: 260px;
+    }
+    .thobe-svg-wrap svg {
+      width: 100%;
+      height: auto;
+      filter: drop-shadow(0 10px 30px rgba(200,169,110,0.3));
+    }
+
+    .product-badge-img {
+      position: absolute;
+      top: 20px; right: 20px;
+      background: var(--gold);
+      color: var(--dark);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 20px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .product-info h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 16px;
+    }
+    .product-info h3 span { color: var(--gold); }
+    .product-info .desc {
+      color: var(--text-light);
+      font-size: 0.95rem;
+      line-height: 1.8;
+      margin-bottom: 28px;
+    }
+    .product-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 30px;
+    }
+    .tag-item {
+      background: #fff;
+      border: 1px solid rgba(200,169,110,0.3);
+      color: var(--dark);
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 7px 16px;
+      border-radius: 20px;
+    }
+    .tag-item span { color: var(--gold); margin-right: 5px; }
+
+    .occasions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 30px;
+    }
+    .occasion-pill {
+      background: rgba(200,169,110,0.1);
+      border: 1px solid rgba(200,169,110,0.25);
+      color: #a07840;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 20px;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-order-lg {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--green);
+      color: #fff;
+      text-decoration: none;
+      font-size: 1.05rem;
+      font-weight: 600;
+      padding: 18px 42px;
+      border-radius: 50px;
+      transition: all 0.3s;
+      box-shadow: 0 8px 30px rgba(26,122,60,0.35);
+      width: fit-content;
+    }
+    .btn-order-lg:hover {
+      background: var(--green-hover);
+      transform: translateY(-3px);
+      box-shadow: 0 14px 40px rgba(26,122,60,0.5);
+    }
+    .btn-order-lg svg { width: 24px; height: 24px; fill: #fff; }
+
+    /* ===== COULEURS ===== */
+    .colors {
+      padding: 100px 40px;
+      background: #fff;
+    }
+    .colors-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 20px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .color-card {
+      border-radius: 16px;
+      overflow: hidden;
+      text-align: center;
+      border: 2px solid transparent;
+      transition: all 0.3s;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+    }
+    .color-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--gold);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+    }
+    .color-swatch {
+      height: 100px;
+      width: 100%;
+      position: relative;
+    }
+    .color-swatch.brillant::after {
+      content: '✨';
+      position: absolute;
+      top: 8px; right: 8px;
+      font-size: 1rem;
+    }
+    .color-label {
+      padding: 10px;
+      background: var(--cream);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--dark);
+    }
+    .color-sub {
+      font-size: 0.7rem;
+      color: var(--text-light);
+      display: block;
+    }
+
+    /* Couleurs définies */
+    .c-blanc { background: #f5f5f5; }
+    .c-blanc-casse { background: linear-gradient(135deg, #f8f0d8, #ede0c4); }
+    .c-bleu-ciel { background: linear-gradient(135deg, #a8d8ea, #87ceeb); }
+    .c-beige { background: #d4c5a9; }
+    .c-gris { background: #9e9e9e; }
+    .c-noir { background: #1a1a1a; }
+    .c-marron { background: #6d4c41; }
+    .c-vert { background: #2e7d32; }
+    .c-bleu-marine { background: #1a237e; }
+    .c-bordeaux { background: #6a0020; }
+
+    /* ===== USAGE ===== */
+    .usage {
+      padding: 100px 40px;
+      background: linear-gradient(135deg, #1a1a1a 0%, #1a3a2a 100%);
+    }
+    .usage .section-title h2 { color: #fff; }
+    .usage .section-title p { color: rgba(255,255,255,0.6); }
+    .usage-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 24px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .usage-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(200,169,110,0.25);
+      border-radius: 18px;
+      padding: 32px 24px;
+      text-align: center;
+      transition: all 0.3s;
+    }
+    .usage-card:hover {
+      background: rgba(200,169,110,0.1);
+      border-color: var(--gold);
+      transform: translateY(-4px);
+    }
+    .usage-icon { font-size: 2.8rem; margin-bottom: 14px; display: block; }
+    .usage-card h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    .usage-card p {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.6;
+    }
+
+    /* ===== CTA SECTION ===== */
+    .cta-section {
+      padding: 100px 40px;
+      background: var(--cream);
+      text-align: center;
+    }
+    .cta-box {
+      max-width: 680px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 28px;
+      padding: 60px 40px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.06);
+      border: 1px solid rgba(200,169,110,0.2);
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-box::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(to right, var(--green), var(--gold));
+    }
+    .cta-arabic {
+      font-size: 2.5rem;
+      color: var(--gold);
+      opacity: 0.5;
+      margin-bottom: 20px;
+      display: block;
+    }
+    .cta-box h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      color: var(--dark);
+      margin-bottom: 14px;
+    }
+    .cta-box p {
+      color: var(--text-light);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      margin-bottom: 36px;
+    }
+    .btn-order-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--green);
+      color: #fff;
+      text-decoration: none;
+      font-size: 1.1rem;
+      font-weight: 700;
+      padding: 20px 50px;
+      border-radius: 50px;
+      transition: all 0.3s;
+      box-shadow: 0 10px 35px rgba(26,122,60,0.4);
+      letter-spacing: 0.5px;
+    }
+    .btn-order-cta:hover {
+      background: var(--green-hover);
+      transform: translateY(-3px);
+      box-shadow: 0 16px 45px rgba(26,122,60,0.55);
+    }
+    .btn-order-cta svg { width: 26px; height: 26px; fill: #fff; }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--dark);
+      color: rgba(255,255,255,0.5);
+      text-align: center;
+      padding: 30px 20px;
+      font-size: 0.82rem;
+      border-top: 1px solid rgba(200,169,110,0.15);
+    }
+    footer span { color: var(--gold); }
+
+    /* ===== WHATSAPP FLOATING ===== */
+    .wa-float {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      z-index: 999;
+      background: var(--green);
+      color: #fff;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 25px rgba(26,122,60,0.5);
+      transition: all 0.3s;
+      text-decoration: none;
+    }
+    .wa-float:hover {
+      transform: scale(1.1);
+      box-shadow: 0 10px 35px rgba(26,122,60,0.65);
+    }
+    .wa-float svg { width: 30px; height: 30px; fill: #fff; }
+    .wa-pulse {
+      position: absolute;
+      top: 0; right: 0;
+      width: 14px; height: 14px;
+      background: #ff4444;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      animation: waPulse 1.5s ease-in-out infinite;
+    }
+    @keyframes waPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.3); }
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      nav { padding: 14px 20px; }
+      .nav-links { display: none; }
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 60px; left: 0; right: 0;
+        background: rgba(26,26,26,0.98);
+        padding: 20px;
+        gap: 16px;
+        border-bottom: 1px solid rgba(200,169,110,0.2);
+      }
+      .hamburger { display: flex; }
+      .product-layout { grid-template-columns: 1fr; gap: 40px; }
+      .product-visual { order: -1; }
+      .product-main-img { max-height: 380px; }
+    }
+    @media (max-width: 600px) {
+      .features, .product, .colors, .usage, .cta-section { padding: 60px 20px; }
+      .hero { padding: 90px 20px 50px; }
+      .cta-box { padding: 40px 24px; }
+      .colors-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">JALA<span>BIA</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#features">Caractéristiques</a></li>
+    <li><a href="#product">Le Produit</a></li>
+    <li><a href="#couleurs">Couleurs</a></li>
+    <li><a href="#occasions">Occasions</a></li>
+    <li><a href="#commander">Commander</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="hero">
+  <div style="position:relative;z-index:2;">
+    <span class="arabic-ornament">☽ ✦ ☾</span>
+    <div class="hero-badge">✦ Collection Premium Islamique ✦</div>
+    <h1>JALA<span>BIA</span></h1>
+    <p class="hero-subtitle">Thobe Émirati — Élégance & Spiritualité</p>
+    <p class="hero-desc">
+      Un vêtement islamique d'exception, alliant tradition et confort moderne.
+      Conçu pour le port quotidien, la prière et les grandes occasions.
+    </p>
+    <div class="hero-cta">
+      <a href="https://wa.me/2290161111533?text=Bonjour%2C%20je%20souhaite%20commander%20une%20Jalabia%20!" target="_blank" class="btn-order">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+        Commander sur WhatsApp
+      </a>
+      <a href="#product" class="btn-scroll">Découvrir ↓</a>
+    </div>
+  </div>
+  <div class="scroll-indicator"><span></span></div>
+</section>
+
+<!-- ===== FEATURES ===== -->
+<section class="features" id="features">
+  <div class="section-title">
+    <div class="tag">✦ Pourquoi choisir notre Jalabia</div>
+    <h2>Confort & <span>Élégance</span></h2>
+    <div class="divider"></div>
+    <p>Chaque détail est pensé pour vous offrir une expérience vestimentaire unique.</p>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card">
+      <span class="feature-icon">🕌</span>
+      <h3>Tradition Islamique</h3>
+      <p>Fidèle au style du thobe émirati authentique, respectant les valeurs et les codes vestimentaires islamiques.</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">👘</span>
+      <h3>Coupes Polyvalentes</h3>
+      <p>Disponible en coupes classiques et larges pour s'adapter à tous les types de corps avec équilibre et dignité.</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">🎨</span>
+      <h3>10 Coloris au Choix</h3>
+      <p>Une palette de 10 couleurs soigneusement sélectionnées — finitions mates ou brillantes selon votre style.</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">✨</span>
+      <h3>Qualité Premium</h3>
+      <p>Tissu de haute qualité, doux au toucher, respirant et résistant pour un confort optimal au quotidien.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PRODUIT ===== -->
+<section class="product" id="product">
+  <div class="product-layout">
+    <!-- Visuel illustré SVG -->
+    <div class="product-visual">
+      <div class="product-main-img">
+        <video width="100%" height="100%" style="border-radius: 24px; object-fit: cover;" controls autoplay muted loop>
+          <source src="WhatsApp Video 2026-02-25 at 09.19.42.mp4" type="video/mp4">
+          Votre navigateur ne supporte pas la lecture de vidéo.
+        </video>
+      </div>
+      <div style="display: none;">
+        <div class="thobe-svg-wrap">
+          <!-- SVG Thobe simplifié et élégant -->
+          <svg viewBox="0 0 200 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Corps du thobe -->
+            <path d="M100 10 C85 10 70 20 60 35 L20 90 L30 100 L55 65 L55 310 L145 310 L145 65 L170 100 L180 90 L140 35 C130 20 115 10 100 10Z" fill="#f5f5f0" stroke="#c8a96e" stroke-width="1.5"/>
+            <!-- Col arrondi -->
+            <path d="M80 10 Q100 30 120 10" stroke="#c8a96e" stroke-width="1.5" fill="none"/>
+            <!-- Broderie col -->
+            <path d="M82 14 Q100 32 118 14" stroke="#c8a96e" stroke-width="0.8" stroke-dasharray="2,2" fill="none"/>
+            <!-- Broderie manches -->
+            <path d="M55 120 L20 100" stroke="#c8a96e" stroke-width="0.8" stroke-dasharray="2,2"/>
+            <path d="M145 120 L180 100" stroke="#c8a96e" stroke-width="0.8" stroke-dasharray="2,2"/>
+            <!-- Broderie bas -->
+            <path d="M60 300 L140 300" stroke="#c8a96e" stroke-width="1" stroke-dasharray="3,3"/>
+            <!-- Ligne centrale -->
+            <line x1="100" y1="28" x2="100" y2="290" stroke="#c8a96e" stroke-width="0.5" stroke-dasharray="4,4"/>
+            <!-- Boutons -->
+            <circle cx="100" cy="45" r="2.5" fill="#c8a96e"/>
+            <circle cx="100" cy="58" r="2.5" fill="#c8a96e"/>
+            <circle cx="100" cy="71" r="2.5" fill="#c8a96e"/>
+            <!-- Motif ornement bas -->
+            <path d="M70 295 Q85 285 100 295 Q115 285 130 295" stroke="#c8a96e" stroke-width="1" fill="none"/>
+          </svg>
+        </div>
+      </div>
+      <div class="product-badge-img">Nouveau</div>
+      </div>
+    </div>
+
+    <!-- Infos produit -->
+    <div class="product-info">
+      <h3>Thobe Émirati <span>Authentique</span></h3>
+      <p class="desc">
+        Disponible en coupes classiques et larges, ce thobe émirati est conçu pour convenir à différents types de corps tout en maintenant une coupe confortable et équilibrée pour le port quotidien et la prière.
+      </p>
+
+      <div class="product-tags">
+        <div class="tag-item"><span>✔</span> Coupe Classique</div>
+        <div class="tag-item"><span>✔</span> Coupe Large</div>
+        <div class="tag-item"><span>✔</span> Tissu Premium</div>
+        <div class="tag-item"><span>✔</span> 10 Couleurs</div>
+        <div class="tag-item"><span>✔</span> Toutes tailles</div>
+      </div>
+
+      <p style="font-size:0.85rem; font-weight:600; color:var(--dark); margin-bottom:10px; letter-spacing:1px; text-transform:uppercase;">Idéal pour :</p>
+      <div class="occasions">
+        <span class="occasion-pill">🕌 Prière du Vendredi</span>
+        <span class="occasion-pill">🌙 Ramadan</span>
+        <span class="occasion-pill">🎉 Aïd</span>
+        <span class="occasion-pill">👔 Usage Quotidien</span>
+        <span class="occasion-pill">✨ Grandes Occasions</span>
+      </div>
+
+      <a href="https://wa.me/2290161111533?text=Bonjour%2C%20je%20souhaite%20commander%20une%20Jalabia%20!" target="_blank" class="btn-order-lg">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+        Commander Maintenant
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== COULEURS ===== -->
+<section class="colors" id="couleurs">
+  <div class="section-title">
+    <div class="tag">✦ Palette disponible</div>
+    <h2>10 <span>Couleurs</span> au Choix</h2>
+    <div class="divider"></div>
+    <p>Toutes les couleurs sont mates sauf le <strong>Bleu Ciel</strong> et le <strong>Blanc Cassé</strong> qui sont brillants.</p>
+  </div>
+  <div class="colors-grid">
+    <div class="color-card">
+      <div class="color-swatch c-blanc" style="border-bottom:1px solid #eee;"></div>
+      <div class="color-label">Blanc Pur<span class="color-sub">Mat</span></div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch c-blanc-casse brillant"></div>
+      <div class="color-label">Blanc Cassé<span class="color-sub">✨ Brillant</span></div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch c-bleu-ciel brillant"></div>
+      <div class="color-label">Bleu Ciel<span class="color-sub">✨ Brillant</span></div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch c-beige"></div>
+      <div class="color-label">Beige<span class="color-sub">Mat</span></div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch c-gris"></div>
+      <div class="color-label">Gris<span class="color-sub">Mat</span></div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch c-noir"></div>
+      <div class="color-label">Noir<span class="color-sub">Mat</span></div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch c-marron"></div>
+      <div class="color-label">Marron<span class="color-sub">Mat</span></div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch c-vert"></div>
+      <div class="color-label">Vert<span class="color-sub">Mat</span></div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch c-bleu-marine"></div>
+      <div class="color-label">Bleu Marine<span class="color-sub">Mat</span></div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch c-bordeaux"></div>
+      <div class="color-label">Bordeaux<span class="color-sub">Mat</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== OCCASIONS ===== -->
+<section class="usage" id="occasions">
+  <div class="section-title">
+    <div class="tag">✦ Pour chaque moment</div>
+    <h2 style="color:#fff;">Idéale pour toutes les <span>Occasions</span></h2>
+    <div class="divider"></div>
+    <p>La Jalabia accompagne votre vie spirituelle et quotidienne avec élégance.</p>
+  </div>
+  <div class="usage-grid">
+    <div class="usage-card">
+      <span class="usage-icon">🕌</span>
+      <h4>Prière du Vendredi</h4>
+      <p>Dignité et sérénité pour la Jummah avec un vêtement adapté à la mosquée.</p>
+    </div>
+    <div class="usage-card">
+      <span class="usage-icon">🌙</span>
+      <h4>Ramadan</h4>
+      <p>Confort et piété durant le mois sacré, pour les nuits de Tarawih et les iftar.</p>
+    </div>
+    <div class="usage-card">
+      <span class="usage-icon">🎉</span>
+      <h4>Aïd El-Fitr & Aïd El-Adha</h4>
+      <p>Élégance intemporelle pour célébrer les fêtes islamiques avec classe.</p>
+    </div>
+    <div class="usage-card">
+      <span class="usage-icon">☀️</span>
+      <h4>Usage Quotidien</h4>
+      <p>Légèreté et liberté de mouvement pour un confort optimal au jour le jour.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA FINAL ===== -->
+<section class="cta-section" id="commander">
+  <div class="cta-box">
+    <span class="cta-arabic">☽ بِسْمِ اللَّهِ ☾</span>
+    <h2>Passez votre commande</h2>
+    <p>
+      Contactez-nous directement sur WhatsApp pour choisir votre couleur, votre coupe et votre taille. Livraison rapide et service personnalisé garanti.
+    </p>
+    <a href="https://wa.me/2290161111533?text=Bonjour%2C%20je%20souhaite%20commander%20une%20Jalabia%20!%20Pouvez-vous%20m%27informer%20sur%20les%20tailles%20et%20couleurs%20disponibles%20%3F" target="_blank" class="btn-order-cta">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+      </svg>
+      Commander sur WhatsApp
+    </a>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <p>© 2025 <span>JALABIA</span> — Vêtement Islamique Premium | Tous droits réservés</p>
+</footer>
+
+<!-- ===== WHATSAPP FLOTTANT ===== -->
+<a href="https://wa.me/2290161111533?text=Bonjour%2C%20je%20souhaite%20commander%20une%20Jalabia%20!" target="_blank" class="wa-float" title="Commander sur WhatsApp">
+  <div class="wa-pulse"></div>
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<script>
+  function toggleMenu() {
+    const links = document.getElementById('navLinks');
+    links.classList.toggle('open');
+  }
+  // Fermer menu au clic sur lien
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.addEventListener('click', () => {
+      document.getElementById('navLinks').classList.remove('open');
+    });
+  });
+  // Navbar scroll effect
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('navbar');
+    if (window.scrollY > 50) {
+      nav.style.padding = '10px 40px';
+    } else {
+      nav.style.padding = '16px 40px';
+    }
+  });
+</script>
+</body>
+</html>
